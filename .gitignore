@@ -1,0 +1,5 @@
+.env
+.env.*
+*.zip
+**/theme/
+node_modules/

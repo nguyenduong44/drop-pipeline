@@ -1,0 +1,367 @@
+{
+  "niche": "Everyday Carry (EDC) gadgets",
+  "researched_at": "2026-11-25",
+  "recommended_candidate_id": "edc-01",
+  "methodology": {
+    "strategy": "Native Ads (Active, ad_days >= 30, ad_copy_length > 1500 chars) -> Shopify Store -> AliExpress Verification (markup_x >= 4x, lightweight, mass_desire)",
+    "tools_used": [
+      "tools/meta-ads-scraper (Playwright 1.61.0 + Chromium Headless Shell 149 on Node v26.13.0, 10 EDC keyword queries, 75-90 ads/query)",
+      "Scrapling MCP (make_request with Chrome TLS impersonation for Shopify /products.json, advertorial landing pages, AliExpress wholesale search USD, and TikTok Creative Center check)"
+    ],
+    "excluded_tools": [
+      "Firecrawl",
+      "TrendTrack"
+    ],
+    "tiktok_scan_note": "Scrapling checked TikTok Creative Center Top Ads (https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en?period=30&region=US&keyword=everyday+carry) — page returned 200 with login-gated empty search ('No search results found'). All verified Native Ads below come from Meta Ad Library.",
+    "aliexpress_item_page_note": "AliExpress wholesale search HTML returned full verified USD prices, sold counts, star ratings, and item URLs without CAPTCHA. Individual /item/*.html pages triggered AliExpress anti-bot CAPTCHA (x5secdata), so seller names and missing AliExpress weights were not bypassed or fabricated."
+  },
+  "viral_ads_30d": [
+    {
+      "candidate_id": "edc-01",
+      "advertiser": "John Simmons",
+      "ad_angle": "Emotional first-person parent story about a teen driver trapped upside down in a burning car after basketball practice — urges every parent/driver to keep a 2-in-1 window breaker and seatbelt cutter within arm's reach.",
+      "ad_copy_length": 8330,
+      "ad_first_seen": "2026-10-11",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 45,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Fear of being trapped inside a crashed, burning, or submerged vehicle when power windows fail and seatbelts jam",
+        "Parents worrying about teen drivers or family members commuting alone without an instant escape tool"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=1123063213512696"
+    },
+    {
+      "candidate_id": "edc-02",
+      "advertiser": "Travel Insider",
+      "ad_angle": "81-year-old retired Pan Am flight attendant (51 years flying) reveals the slim tracking card flight crews quietly keep in wallets, passports, and luggage so nothing gets lost.",
+      "ad_copy_length": 8723,
+      "ad_first_seen": "2026-08-14",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 103,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Losing a wallet, passport, or checked bag while traveling or commuting",
+        "Bulky round AirTags not fitting flat inside slim wallets"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=1583803093299338"
+    },
+    {
+      "candidate_id": "edc-03",
+      "advertiser": "Sierra Madre",
+      "ad_angle": "Family preparedness story: sneaking a palm-sized emergency thermal bag into stubborn aging parents' glovebox and emergency kit before a hurricane knocked out the power grid.",
+      "ad_copy_length": 3349,
+      "ad_first_seen": "2026-07-12",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 136,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Risk of hypothermia during winter car breakdowns or multi-day grid blackouts",
+        "Protecting elderly parents and loved ones who refuse bulky survival gear"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=1700514911027955"
+    },
+    {
+      "candidate_id": "edc-03",
+      "advertiser": "Sierra Madre",
+      "ad_angle": "Suburban blackout survival narrative referencing Texas grid freeze — why keeping compact thermal sleeping bags in home and glovebox protects family warmth when power fails.",
+      "ad_copy_length": 2086,
+      "ad_first_seen": "2026-09-10",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 76,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Dependence on home heating during power grid failures",
+        "Bulky traditional blankets taking up too much trunk/glovebox space"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=1979693829412794"
+    },
+    {
+      "candidate_id": "edc-04",
+      "advertiser": "Shop Smart Today",
+      "ad_angle": "Curiosity / banned-tech advertorial story: friend skeptical of a flashlight allegedly delisted from Amazon tests the compact zoomable tactical torch in pitch darkness.",
+      "ad_copy_length": 1930,
+      "ad_first_seen": "2026-09-30",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 56,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Feeling vulnerable walking alone to a car at night or in dark parking garages",
+        "Standard flashlights being too dim or bulky to carry in a purse or pocket"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=3291735441014668"
+    },
+    {
+      "candidate_id": "edc-04",
+      "advertiser": "Shop Smart Today",
+      "ad_angle": "Personal safety narrative about a Pittsburgh night-shift nurse in a parking garage using a purse-sized blinding tactical flashlight for non-contact self-defense.",
+      "ad_copy_length": 1810,
+      "ad_first_seen": "2026-09-30",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 56,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Night-shift commuters wanting legal, non-contact self-defense that fits in a purse or pocket",
+        "Distrust of lethal weapons or pepper spray indoors"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=1574477013752967"
+    },
+    {
+      "candidate_id": "edc-05",
+      "advertiser": "BIGiDESIGN",
+      "ad_angle": "Long-form craftsmanship & utility breakdown of an all-metal solid titanium click EDC pen engineered to accept 100+ standard refills with zero tip wiggle.",
+      "ad_copy_length": 2604,
+      "ad_first_seen": "2026-04-28",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 211,
+      "is_native_ad": true,
+      "platform": "meta",
+      "ad_status": "active",
+      "pain_points": [
+        "Cheap plastic pens breaking, leaking, or forcing proprietary expensive refills",
+        "Wanting a buy-it-for-life lightweight titanium everyday carry pen"
+      ],
+      "source_url": "https://www.facebook.com/ads/library/?id=992695936624939"
+    }
+  ],
+  "product": {
+    "id": "edc-01",
+    "raw_title": "2-in-1 Car Safety Hammer Emergency Window Breaker & Seatbelt Cutter Keychain Escape Tool",
+    "supplier_price": 2.59,
+    "competitor_price": 39.99,
+    "currency": "USD",
+    "mass_desire": "Instant life-saving escape from a crashed, burning, or submerged car when electronic doors lock and seatbelts jam (core family & driver safety fear).",
+    "markup_x": 15.44,
+    "aliexpress_price": 2.59,
+    "aliexpress_sold": 40000,
+    "aliexpress_rating": 4.9,
+    "aliexpress_url": "https://www.aliexpress.com/item/3256810042501839.html",
+    "seller": "AliExpress Choice / Dollar Express (item-page CAPTCHA prevented extracting individual store name — verify directly on AliExpress URL)",
+    "weight_grams": 95,
+    "shopify_competitors": [
+      {
+        "store_name": "Suppuro (SentryOne)",
+        "domain": "suppuro.com",
+        "product_title": "SentryOne™ Emergency Escape Tool",
+        "price": 39.99,
+        "url": "https://suppuro.com/products/sentryone%E2%84%A2-emergency-escape-tool"
+      }
+    ],
+    "variants": [
+      "Stealth Black"
+    ],
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0891/1441/1377/files/93ad6d5d-d923-4794-a5c1-96ce64ff96fb.png?v=1793457156",
+      "https://cdn.shopify.com/s/files/1/0891/1441/1377/files/f7cd0691-3ddc-47a2-99e0-08c959ab2804.png?v=1793650956",
+      "https://cdn.shopify.com/s/files/1/0891/1441/1377/files/ae365980-dfec-4bd9-8411-e9ed1907cfcc.png?v=1792704361"
+    ],
+    "raw_description": "Compact spring-loaded tungsten steel tip car window breaker and recessed stainless seatbelt cutter designed for keychain or center-console carry (95g on Suppuro Shopify catalog; CJ SKU CJYD303571001AZ).",
+    "customer_objections": [
+      "Skepticism whether a compact spring-loaded tip can actually shatter tempered side glass (including underwater)",
+      "Worry about accidental cuts from the seatbelt blade while stored on keys or in console",
+      "Concern over laminated vs tempered car windows (works on tempered side windows, not laminated windshields)"
+    ],
+    "supplier_url": "https://www.aliexpress.com/item/3256810042501839.html",
+    "competitor_url": "https://suppuro.com/products/sentryone%E2%84%A2-emergency-escape-tool"
+  },
+  "candidates": [
+    {
+      "id": "edc-01",
+      "raw_title": "2-in-1 Car Safety Hammer Emergency Window Breaker & Seatbelt Cutter Keychain Escape Tool",
+      "mass_desire": "Life-saving escape from a trapped, submerged, or burning vehicle (driver & parent safety)",
+      "ad_platform": "meta",
+      "ad_status": "active",
+      "ad_first_seen": "2026-10-11",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 45,
+      "ad_copy_length": 8330,
+      "is_native_ad": true,
+      "ad_source_url": "https://www.facebook.com/ads/library/?id=1123063213512696",
+      "shopify_competitors": [
+        {
+          "store_name": "Suppuro (SentryOne)",
+          "domain": "suppuro.com",
+          "product_title": "SentryOne™ Emergency Escape Tool",
+          "price": 39.99,
+          "url": "https://suppuro.com/products/sentryone%E2%84%A2-emergency-escape-tool"
+        }
+      ],
+      "aliexpress_price": 2.59,
+      "aliexpress_sold": 40000,
+      "aliexpress_rating": 4.9,
+      "aliexpress_url": "https://www.aliexpress.com/item/3256810042501839.html",
+      "seller": "AliExpress Choice / Dollar Express (verify store name on AliExpress link)",
+      "weight_grams": 95,
+      "weight_source": "https://suppuro.com/products.json (grams: 95)",
+      "markup_x": 15.44
+    },
+    {
+      "id": "edc-02",
+      "raw_title": "Ultra-Thin Smart Wallet Tracker Card (Compatible with Apple Find My)",
+      "mass_desire": "Never losing wallets, passports, or luggage while traveling or commuting",
+      "ad_platform": "meta",
+      "ad_status": "active",
+      "ad_first_seen": "2026-08-14",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 103,
+      "ad_copy_length": 8723,
+      "is_native_ad": true,
+      "ad_source_url": "https://www.facebook.com/ads/library/?id=1583803093299338",
+      "shopify_competitors": [
+        {
+          "store_name": "Spotminders",
+          "domain": "www.spotminders.com",
+          "product_title": "Spotminders Tracking Card Ultra",
+          "price": 59.0,
+          "url": "https://www.spotminders.com/products/spotminders-tracking-card-ultra"
+        },
+        {
+          "store_name": "Spotminders",
+          "domain": "www.spotminders.com",
+          "product_title": "Spotminders Tracking Card",
+          "price": 39.0,
+          "url": "https://www.spotminders.com/products/spotminders-tracking-cards"
+        }
+      ],
+      "aliexpress_price": 6.99,
+      "aliexpress_sold": 5000,
+      "aliexpress_rating": 4.8,
+      "aliexpress_url": "https://www.aliexpress.com/item/3256810072423686.html",
+      "seller": "AliExpress Choice / Dollar Express (verify store name on AliExpress link)",
+      "weight_grams": null,
+      "weight_source": null,
+      "markup_x": 8.44
+    },
+    {
+      "id": "edc-03",
+      "raw_title": "Pocket Emergency Thermal Sleeping Bag (Waterproof Mylar Survival Bivvy Sack)",
+      "mass_desire": "Surviving freezing winter car breakdowns and multi-day power grid blackouts (protecting family & aging parents)",
+      "ad_platform": "meta",
+      "ad_status": "active",
+      "ad_first_seen": "2026-07-12",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 136,
+      "ad_copy_length": 3349,
+      "is_native_ad": true,
+      "ad_source_url": "https://www.facebook.com/ads/library/?id=1700514911027955",
+      "shopify_competitors": [
+        {
+          "store_name": "Sierra Madre Research",
+          "domain": "offer.sierramadreresearch.com",
+          "product_title": "Emergency Sleeping Bag (Special Offer Funnel)",
+          "price": 29.97,
+          "url": "https://offer.sierramadreresearch.com/emergency-sleeping-bag-special-offer"
+        }
+      ],
+      "aliexpress_price": 3.39,
+      "aliexpress_sold": 10000,
+      "aliexpress_rating": 4.9,
+      "aliexpress_url": "https://www.aliexpress.com/item/3256807619347493.html",
+      "seller": "AliExpress Choice / Dollar Express (verify store name on AliExpress link)",
+      "weight_grams": null,
+      "weight_source": null,
+      "markup_x": 8.84
+    },
+    {
+      "id": "edc-04",
+      "raw_title": "Compact High-Lumen USB-C Rechargeable Tactical EDC Flashlight",
+      "mass_desire": "Non-contact personal self-defense & night safety in dark parking garages, commutes, and blackouts",
+      "ad_platform": "meta",
+      "ad_status": "active",
+      "ad_first_seen": "2026-09-30",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 56,
+      "ad_copy_length": 1930,
+      "is_native_ad": true,
+      "ad_source_url": "https://www.facebook.com/ads/library/?id=3291735441014668",
+      "shopify_competitors": [
+        {
+          "store_name": "VitalTac (Advertorial Funnel)",
+          "domain": "getvitaltac.com",
+          "product_title": "VitalTac Tactical Flashlight",
+          "price": 45.0,
+          "url": "https://getvitaltac.com/news/v2"
+        },
+        {
+          "store_name": "MilitaryKart",
+          "domain": "militarykart.com",
+          "product_title": "2 Pack LED Flashlights – High Lumen, 5 Modes, Zoomable, Waterproof Tactical Torch",
+          "price": 31.99,
+          "url": "https://militarykart.com/products/high-lumen-led-flashlight-5-modes-zoomable-waterproof-tactical-torch"
+        }
+      ],
+      "aliexpress_price": 4.15,
+      "aliexpress_sold": 70000,
+      "aliexpress_rating": 4.9,
+      "aliexpress_url": "https://www.aliexpress.com/item/3256806598296432.html",
+      "seller": "AliExpress Choice / Dollar Express (verify store name on AliExpress link)",
+      "weight_grams": 136,
+      "weight_source": "https://militarykart.com/products.json (2-pack = 272g -> 136g/unit)",
+      "markup_x": 10.84
+    },
+    {
+      "id": "edc-05",
+      "raw_title": "Machined Titanium Click / Bolt-Action Everyday Carry Pen",
+      "mass_desire": "Buy-it-for-life lightweight titanium pen replacing flimsy plastic pens, ideal premium EDC gift",
+      "ad_platform": "meta",
+      "ad_status": "active",
+      "ad_first_seen": "2026-04-28",
+      "ad_last_seen": "2026-11-25",
+      "ad_days": 211,
+      "ad_copy_length": 2604,
+      "is_native_ad": true,
+      "ad_source_url": "https://www.facebook.com/ads/library/?id=992695936624939",
+      "shopify_competitors": [
+        {
+          "store_name": "Big Idea Design",
+          "domain": "bigidesign.com",
+          "product_title": "Click EDC Pen (Titanium)",
+          "price": 100.0,
+          "url": "https://bigidesign.com/products/ti-click-edc-pen"
+        }
+      ],
+      "aliexpress_price": 4.79,
+      "aliexpress_sold": 5000,
+      "aliexpress_rating": 4.9,
+      "aliexpress_url": "https://www.aliexpress.com/item/3256807911488877.html",
+      "seller": "AliExpress Choice / Dollar Express (verify store name on AliExpress link)",
+      "weight_grams": 85,
+      "weight_source": "https://bigidesign.com/products/ti-click-edc-pen.json (grams: 85)",
+      "markup_x": 20.88
+    }
+  ],
+  "rejected_heavy_candidates": [
+    {
+      "name": "WildBear Offset Extension Wrench 2.0",
+      "ad_days": 94,
+      "ad_copy_length": 7283,
+      "shopify_price": 109.0,
+      "weight_grams": 775,
+      "reason": "Weight 775g exceeds lightweight (<300g) criteria",
+      "ad_url": "https://www.facebook.com/ads/library/?id=1060429123364841",
+      "shopify_url": "https://wildbeartools.com/products/extension-wrench"
+    },
+    {
+      "name": "MilitaryKart 19-in-1 Everyday Carry Survival Gear Kit",
+      "ad_days": 48,
+      "ad_copy_length": 4788,
+      "shopify_price": 54.99,
+      "weight_grams": 635,
+      "reason": "Weight 1.4 lbs (~635g) exceeds lightweight (<300g) criteria",
+      "ad_url": "https://www.facebook.com/ads/library/?id=972885248516298",
+      "shopify_url": "https://militarykart.com/collections/survival-gears/products/everyday-carry-kit-outdoor-emergency-survival-gear-kit"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "workflow": "trend-scan",
+  "step": "00-trend-scan",
+  "status": "todo",
+  "chosen_niche": null,
+  "updated_at": "2026-11-25"
+}

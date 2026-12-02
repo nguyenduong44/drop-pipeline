@@ -1,0 +1,280 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "niche",
+    "researched_at",
+    "products"
+  ],
+  "definitions": {
+    "viralAdItem": {
+      "type": "object",
+      "required": [
+        "ad_angle",
+        "ad_copy_length",
+        "ad_first_seen",
+        "ad_last_seen",
+        "ad_days",
+        "is_native_ad",
+        "platform",
+        "ad_status",
+        "source_url"
+      ],
+      "properties": {
+        "ad_angle": {
+          "type": "string"
+        },
+        "ad_copy_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ad_first_seen": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "ad_last_seen": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "ad_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "is_native_ad": {
+          "type": "boolean"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "meta",
+            "tiktok"
+          ]
+        },
+        "ad_status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        },
+        "pain_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_url": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "niche": {
+      "type": "string"
+    },
+    "researched_at": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    },
+    "competitor_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "viral_ads_30d": {
+      "type": "array",
+      "description": "Optional: danh sach ads tham khao neu co",
+      "items": {
+        "$ref": "#/definitions/viralAdItem"
+      }
+    },
+    "products": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "raw_title",
+          "category",
+          "is_emerging_winner",
+          "days_listed",
+          "trend_signal",
+          "competitor_domain",
+          "competitor_url",
+          "competitor_price",
+          "aliexpress_price",
+          "aliexpress_sold",
+          "aliexpress_rating",
+          "aliexpress_url",
+          "seller",
+          "weight_grams",
+          "markup_x",
+          "images",
+          "mass_desire"
+        ],
+        "if": {
+          "properties": {
+            "aliexpress_price": {
+              "type": "null"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "markup_x": {
+              "type": "null"
+            }
+          }
+        },
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "raw_title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "is_emerging_winner": {
+            "type": "boolean"
+          },
+          "days_listed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "trend_signal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "competitor_domain": {
+            "type": "string"
+          },
+          "competitor_url": {
+            "type": "string"
+          },
+          "competitor_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "default": "USD"
+          },
+          "aliexpress_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Gia nhap tren AliExpress (USD); null neu khong co nguon"
+          },
+          "aliexpress_sold": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "aliexpress_rating": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "aliexpress_url": {
+            "type": "string"
+          },
+          "seller": {
+            "type": "string"
+          },
+          "weight_grams": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "markup_x": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 3,
+            "description": "gia Shopify / gia AliExpress; >=4.0 cho Hero Products, >=3.0 cho catalog/upsell; null neu thieu nguon"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mass_desire": {
+            "type": "string"
+          },
+          "viral_ads_30d": {
+            "type": "array",
+            "description": "Optional: khong bat buoc >= 1 phan tu cho moi mon",
+            "items": {
+              "$ref": "#/definitions/viralAdItem"
+            }
+          },
+          "shopify_competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "domain",
+                "price",
+                "url"
+              ],
+              "properties": {
+                "store_name": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                },
+                "product_title": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "raw_description": {
+            "type": "string"
+          },
+          "customer_objections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

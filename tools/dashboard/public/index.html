@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DROP — Local Review Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="font-bold text-lg tracking-tight text-slate-900">DROP Review Dashboard</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">Niche Store 10–15 SKUs</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="storeSelect" class="text-sm text-slate-600">Store:</label>
+        <select id="storeSelect" class="border border-slate-300 rounded-md px-3 py-1.5 text-sm bg-white font-medium"></select>
+        <button id="refreshBtn" class="px-3 py-1.5 text-sm rounded-md border border-slate-300 bg-white hover:bg-slate-100">
+          Làm mới
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium"></div>
+
+    <!-- Pipeline Bar + Store Summary -->
+    <section class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="pipelineBar" class="flex flex-wrap items-center gap-2"></div>
+        <div id="statusMeta" class="flex flex-wrap items-center gap-2 text-xs"></div>
+      </div>
+
+      <!-- 1-Click Next Step Prompt -->
+      <div class="bg-slate-900 text-slate-100 rounded-lg p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Next Step Prompt</span>
+            <span id="promptStepLabel" class="text-xs text-slate-400"></span>
+          </div>
+          <button id="copyPromptBtn" class="px-3 py-1 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition">
+            Copy Prompt cho AGY
+          </button>
+        </div>
+        <pre id="nextPromptText" class="text-xs leading-relaxed whitespace-pre-wrap font-mono text-slate-200"></pre>
+      </div>
+
+      <!-- Store Info + HANDOFF -->
+      <details class="group border border-slate-200 rounded-lg bg-slate-50">
+        <summary class="cursor-pointer px-3.5 py-2 text-sm font-medium text-slate-700 flex items-center justify-between">
+          <span>Thông tin Store &amp; HANDOFF.md</span>
+          <span id="storeQuickInfo" class="text-xs text-slate-500 font-normal"></span>
+        </summary>
+        <div class="p-3.5 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div>
+            <h3 class="font-semibold text-slate-700 mb-1.5">store.json</h3>
+            <pre id="storeJsonView" class="bg-white border border-slate-200 rounded p-2.5 overflow-x-auto text-slate-700"></pre>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-700 mb-1.5">HANDOFF.md</h3>
+            <pre id="handoffView" class="bg-white border border-slate-200 rounded p-2.5 whitespace-pre-wrap text-slate-700 max-h-56 overflow-y-auto"></pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Gate Tabs -->
+    <div class="flex border-b border-slate-200 gap-1" id="tabNav">
+      <button data-tab="gate1" class="tab-btn px-4 py-2 text-sm font-medium border-b-2">Gate 1 — Research</button>
+      <button data-tab="gate2" class="tab-btn px-4 py-2 text-sm font-medium border-b-2">Gate 2 — Content</button>
+      <button data-tab="gate3" class="tab-btn px-4 py-2 text-sm font-medium border-b-2">Gate 3 — Mapping &amp; Theme</button>
+      <button data-tab="gate4" class="tab-btn px-4 py-2 text-sm font-medium border-b-2">Bước 4 — Ads Angles</button>
+    </div>
+
+    <!-- TAB 1: GATE 1 RESEARCH -->
+    <section id="panel-gate1" class="tab-panel space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3 text-sm">
+          <select id="filterMarkup" class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs bg-white">
+            <option value="all">Markup: Tất cả</option>
+            <option value="4">&gt;= 4x (Chuẩn Hero)</option>
+            <option value="3">&gt;= 3x (Catalog/Upsell)</option>
+          </select>
+          <select id="filterCategory" class="border border-slate-300 rounded-md px-2.5 py-1.5 text-xs bg-white">
+            <option value="all">Category: Tất cả</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+            <input type="checkbox" id="filterEmerging" class="rounded border-slate-300" />
+            <span>Chỉ Emerging Winner (&lt;=180 ngày)</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="chosenCounter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700"></span>
+          <span id="heroCounter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"></span>
+          <button id="approveGate1Btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+            Lưu &amp; Duyệt Gate 1
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-100 text-slate-600 uppercase">
+            <tr>
+              <th class="p-3">Chọn</th>
+              <th class="p-3">Hero</th>
+              <th class="p-3">Sản phẩm</th>
+              <th class="p-3">Giá Ali</th>
+              <th class="p-3">Giá Đối thủ</th>
+              <th class="p-3">Markup</th>
+              <th class="p-3">Ngày đăng</th>
+              <th class="p-3">Rating / Sold</th>
+              <th class="p-3">Nguồn</th>
+            </tr>
+          </thead>
+          <tbody id="researchTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: GATE 2 CONTENT -->
+    <section id="panel-gate2" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-semibold text-base">Duyệt Store Copy &amp; Product Content</h2>
+          <p class="text-xs text-slate-500">Kiểm tra store-copy.json và từng file trong 02-content/products/</p>
+        </div>
+        <button id="approveGate2Btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+          Duyệt Gate 2
+        </button>
+      </div>
+
+      <div id="storeCopyBox" class="bg-white rounded-xl border border-slate-200 p-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 p-3 space-y-1.5 max-h-[700px] overflow-y-auto" id="productContentList"></div>
+        <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-4" id="productContentDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GATE 3 MAPPING & THEME -->
+    <section id="panel-gate3" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-semibold text-base">Đối chiếu Draft DSers &amp; Theme Review</h2>
+          <p id="previewUrlHint" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="approveMappingBtn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            Xác nhận Mapping
+          </button>
+          <button id="approveGate3Btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">
+            Duyệt Gate 3
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-100 text-slate-600 uppercase">
+            <tr>
+              <th class="p-3">Confirm</th>
+              <th class="p-3">product_id</th>
+              <th class="p-3">Research Title</th>
+              <th class="p-3">Shopify Draft Title</th>
+              <th class="p-3">Shopify Draft GID</th>
+              <th class="p-3">Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="draftMapBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: STEP 4 ADS -->
+    <section id="panel-gate4" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <h2 class="font-semibold text-base mb-2">04-ads/angles.md (Nháp PAUSED cho Hero Products)</h2>
+        <pre id="anglesView" class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs whitespace-pre-wrap font-mono text-slate-800 max-h-[600px] overflow-y-auto"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STEPS = ['01-research', '02-content', '03-theme', '04-ads'];
+    const STEP_LABELS = {
+      '01-research': '1. Research',
+      '02-content': '2. Content',
+      '03-theme': '3. Theme & Drafts',
+      '04-ads': '4. Ads Angles',
+    };
+
+    const state = {
+      stores: [],
+      currentStore: null,
+      data: null,
+      activeTab: 'gate1',
+      chosenSet: new Set(),
+      heroSet: new Set(),
+      selectedProductIndex: 0,
+      showRawHtml: false,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, isError = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium ${
+        isError ? 'bg-red-600 text-white' : 'bg-slate-900 text-white'
+      }`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    async function api(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options,
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+
+    function buildPrompt(data) {
+      const storeName = data.name;
+      const store = data.store || {};
+      const st = data.status || {};
+      const niche = store.niche || '<ngach-cua-ban>';
+      const domains = Array.isArray(store.competitor_domains) && store.competitor_domains.length
+        ? store.competitor_domains.join(', ')
+        : '(xem store.json)';
+
+      if (st.step === '01-research') {
+        return `Đọc AGENTS.md, RULES.md, WORKFLOW.md rồi làm Bước 1 cho store ${storeName}, niche "${niche}" (đối thủ: ${domains}). Dùng tools/shopify-spy + Scrapling (ShopifySpider) + Google Trends (không Firecrawl/TrendTrack). Ghi ${storeName}/01-research/research.json (15–25 ứng viên) và ${storeName}/01-research/candidates.md, cập nhật STATUS.json thành waiting_approval rồi dừng ở Gate 1.`;
+      }
+      if (st.step === '02-content') {
+        return `Đọc AGENTS.md, RULES.md, WORKFLOW.md và 3 skill trong skills/marketing/ (cro, copywriting, copy-editing) rồi làm Bước 2 cho store ${storeName}. Đọc chosen_products và hero_products trong ${storeName}/STATUS.json + ${storeName}/01-research/research.json. Sinh ${storeName}/02-content/products/<product_id>.json cho từng sản phẩm, ${storeName}/02-content/store-copy.json và ${storeName}/02-content/marketing-brief.md. Cập nhật waiting_approval và dừng ở Gate 2.`;
+      }
+      if (st.step === '03-theme') {
+        if (!st.mapping_approved) {
+          return `Đọc AGENTS.md, RULES.md, WORKFLOW.md và skills/shopify/SKILL.md rồi làm Bước 3A cho store ${storeName}. Kiểm tra DSers đã push đủ Draft lên ${store.shopify_domain || '<shopify_domain>'} chưa; dùng Shopify MCP lấy danh sách Draft, khớp với chosen_products và ghi ${storeName}/03-theme/draft-map.json. Cập nhật waiting_approval và dừng chờ tôi xác nhận mapping.`;
+        }
+        return `Đọc AGENTS.md, RULES.md, WORKFLOW.md và skills/shopify/SKILL.md rồi làm Bước 3B cho store ${storeName}. Mapping đã duyệt (mapping_approved: true): lặp update từng Draft theo ${storeName}/02-content/products/<product_id>.json (giữ variants + SKU + DRAFT), gán Collection. Pull theme về ${storeName}/03-theme/theme/, áp store-copy.json, chạy Theme Check và push --unpublished. Dừng ở Gate 3 chờ tôi duyệt preview.`;
+      }
+      return `Đọc AGENTS.md, RULES.md, WORKFLOW.md rồi làm Bước 4 cho store ${storeName}. Tập trung soạn ${storeName}/04-ads/angles.md cho 2–3 hero_products trong STATUS.json (kèm tệp gợi ý, ngân sách test, chiến lược upsell catalog). Chỉ để nháp PAUSED, không tạo/bật camp tiêu tiền.`;
+    }
+
+    function stepTabForStatus(step) {
+      if (step === '02-content') return 'gate2';
+      if (step === '03-theme') return 'gate3';
+      if (step === '04-ads') return 'gate4';
+      return 'gate1';
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-4 py-2 text-sm font-medium border-b-2 transition ${
+          active
+            ? 'border-slate-900 text-slate-900'
+            : 'border-transparent text-slate-500 hover:text-slate-800'
+        }`;
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('hidden', p.id !== `panel-${tab}`);
+      });
+    }
+
+    function renderPipeline(data) {
+      const st = data.status || {};
+      const store = data.store || {};
+      const currentIdx = STEPS.indexOf(st.step);
+
+      $('pipelineBar').innerHTML = STEPS.map((step, idx) => {
+        const isCurrent = step === st.step;
+        const isPast = idx < currentIdx || (step === '04-ads' && st.status === 'done');
+        const cls = isCurrent
+          ? 'bg-slate-900 text-white border-slate-900'
+          : isPast
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-slate-50 text-slate-400 border-slate-200';
+        return `<span class="px-3 py-1 rounded-full border text-xs font-semibold ${cls}">${STEP_LABELS[step]}</span>`;
+      }).join('<span class="text-slate-300">&rarr;</span>');
+
+      const statusColors = {
+        todo: 'bg-slate-100 text-slate-700',
+        doing: 'bg-blue-100 text-blue-700',
+        waiting_approval: 'bg-amber-100 text-amber-800',
+        approved: 'bg-emerald-100 text-emerald-800',
+        done: 'bg-emerald-600 text-white',
+      };
+      const statusCls = statusColors[st.status] || 'bg-slate-100 text-slate-700';
+
+      $('statusMeta').innerHTML = `
+        <span class="px-2.5 py-1 rounded-full font-semibold ${statusCls}">status: ${esc(st.status || 'unknown')}</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">chosen: ${state.chosenSet.size}</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">hero: ${state.heroSet.size}</span>
+        <span class="px-2.5 py-1 rounded-full ${st.mapping_approved ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+          mapping: ${st.mapping_approved ? 'approved' : 'pending'}
+        </span>
+      `;
+
+      $('promptStepLabel').textContent = `(${st.step || ''} • ${st.status || ''})`;
+      $('nextPromptText').textContent = buildPrompt(data);
+      $('storeQuickInfo').textContent = `${store.shopify_domain || ''} • ${store.niche || ''}`;
+      $('storeJsonView').textContent = JSON.stringify(store, null, 2);
+      $('handoffView').textContent = data.handoff || '(Chưa có HANDOFF.md)';
+    }
+
+    function updateCounters() {
+      const chosenCount = state.chosenSet.size;
+      const heroCount = state.heroSet.size;
+      const chosenOk = chosenCount >= 10 && chosenCount <= 15;
+      const heroOk = heroCount >= 2 && heroCount <= 3;
+
+      $('chosenCounter').textContent = `Đã chọn: ${chosenCount}/15 (mục tiêu 10–15)`;
+      $('chosenCounter').className = `text-xs font-semibold px-2.5 py-1 rounded-full ${
+        chosenOk ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'
+      }`;
+      $('heroCounter').textContent = `Hero: ${heroCount}/3 (mục tiêu 2–3)`;
+      $('heroCounter').className = `text-xs font-semibold px-2.5 py-1 rounded-full ${
+        heroOk ? 'bg-amber-200 text-amber-900' : 'bg-amber-50 text-amber-700'
+      }`;
+    }
+
+    function renderGate1() {
+      const products = state.data?.research?.products || [];
+      const catSelect = $('filterCategory');
+      const prevCat = catSelect.value || 'all';
+      const cats = [...new Set(products.map((p) => p.category).filter(Boolean))].sort();
+      catSelect.innerHTML = `<option value="all">Category: Tất cả</option>` +
+        cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (cats.includes(prevCat)) catSelect.value = prevCat;
+
+      const minMarkup = $('filterMarkup').value === 'all' ? 0 : Number($('filterMarkup').value);
+      const onlyEmerging = $('filterEmerging').checked;
+      const category = catSelect.value;
+
+      const filtered = products.filter((p) => {
+        const m = Number(p.markup_x);
+        if (minMarkup > 0 && (!Number.isFinite(m) || m < minMarkup)) return false;
+        if (onlyEmerging && !p.is_emerging_winner) return false;
+        if (category !== 'all' && p.category !== category) return false;
+        return true;
+      });
+
+      updateCounters();
+
+      if (products.length === 0) {
+        $('researchTableBody').innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500">Chưa có dữ liệu 01-research/research.json</td></tr>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        $('researchTableBody').innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-500">Không có sản phẩm khớp bộ lọc hiện tại.</td></tr>`;
+        return;
+      }
+
+      $('researchTableBody').innerHTML = filtered.map((p) => {
+        const id = String(p.product_id || '');
+        const isChosen = state.chosenSet.has(id);
+        const isHero = state.heroSet.has(id);
+        const markup = p.markup_x !== null && p.markup_x !== undefined ? Number(p.markup_x) : null;
+        const markupCls = markup === null
+          ? 'bg-slate-100 text-slate-500'
+          : markup >= 4
+            ? 'bg-emerald-100 text-emerald-800 font-bold'
+            : markup >= 3
+              ? 'bg-amber-100 text-amber-800 font-semibold'
+              : 'bg-red-100 text-red-700';
+        const thumb = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
+        const compPrice = p.competitor_price ?? '-';
+        const aliPrice = p.aliexpress_price ?? '-';
+
+        return `
+          <tr class="${isHero ? 'bg-amber-50/40' : isChosen ? 'bg-emerald-50/30' : 'hover:bg-slate-50'}">
+            <td class="p-3">
+              <input type="checkbox" data-choose-id="${esc(id)}" ${isChosen ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 cursor-pointer" />
+            </td>
+            <td class="p-3">
+              <button type="button" data-hero-id="${esc(id)}" title="Đánh dấu Hero Product" class="text-lg leading-none ${isHero ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}">
+                ${isHero ? '&#9733;' : '&#9734;'}
+              </button>
+            </td>
+            <td class="p-3">
+              <div class="flex items-center gap-2.5 min-w-[240px]">
+                ${thumb
+                  ? `<img src="${esc(thumb)}" alt="" class="w-11 h-11 rounded object-cover border border-slate-200 shrink-0 bg-slate-100" onerror="this.style.display='none'" />`
+                  : `<div class="w-11 h-11 rounded border border-slate-200 bg-slate-100 shrink-0"></div>`}
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${esc(id)}</span>
+                    ${p.category ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${esc(p.category)}</span>` : ''}
+                    ${p.is_emerging_winner ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-medium">Emerging</span>` : ''}
+                  </div>
+                  <div class="font-medium text-slate-900 mt-0.5 line-clamp-2">${esc(p.raw_title)}</div>
+                </div>
+              </div>
+            </td>
+            <td class="p-3 whitespace-nowrap">${aliPrice !== '-' ? '$' + esc(aliPrice) : 'null'}</td>
+            <td class="p-3 whitespace-nowrap">${compPrice !== '-' ? '$' + esc(compPrice) : '-'}</td>
+            <td class="p-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded ${markupCls}">${markup !== null ? markup.toFixed(2) + 'x' : 'null'}</span>
+            </td>
+            <td class="p-3 whitespace-nowrap">${p.days_listed !== null && p.days_listed !== undefined ? esc(p.days_listed) + 'd' : '-'}</td>
+            <td class="p-3 whitespace-nowrap">
+              <span>${p.aliexpress_rating ?? '-'} &#9733;</span>
+              <span class="text-slate-400 mx-1">/</span>
+              <span>${p.aliexpress_sold ?? '-'} sold</span>
+            </td>
+            <td class="p-3 whitespace-nowrap space-y-1">
+              ${p.competitor_url ? `<div><a href="${esc(p.competitor_url)}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">${esc(p.competitor_domain || 'Competitor')}</a></div>` : ''}
+              ${p.aliexpress_url ? `<div><a href="${esc(p.aliexpress_url)}" target="_blank" rel="noopener" class="text-orange-600 hover:underline">AliExpress</a></div>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      $('researchTableBody').querySelectorAll('input[data-choose-id]').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.chooseId;
+          if (e.target.checked) {
+            state.chosenSet.add(id);
+          } else {
+            state.chosenSet.delete(id);
+            state.heroSet.delete(id);
+          }
+          renderGate1();
+        });
+      });
+
+      $('researchTableBody').querySelectorAll('button[data-hero-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.heroId;
+          if (state.heroSet.has(id)) {
+            state.heroSet.delete(id);
+          } else {
+            state.heroSet.add(id);
+            state.chosenSet.add(id);
+          }
+          renderGate1();
+        });
+      });
+    }
+
+    function renderGate2() {
+      const sc = state.data?.storeCopy;
+      if (!sc) {
+        $('storeCopyBox').innerHTML = `<p class="text-xs text-slate-500">Chưa có 02-content/store-copy.json</p>`;
+      } else {
+        const cols = (sc.collections || []).map((c) => `
+          <div class="border border-slate-200 rounded-lg p-2.5 bg-slate-50">
+            <div class="font-semibold text-xs">${esc(c.title)} <span class="font-mono text-slate-400">(${esc(c.handle)})</span></div>
+            <div class="text-xs text-slate-600 mt-0.5">${esc(c.description)}</div>
+          </div>
+        `).join('');
+        const tiers = (sc.bundle_offer?.tiers || []).map((t) =>
+          `<span class="px-2.5 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">${esc(t.label)} (min ${esc(t.min_qty)}: -${esc(t.discount_percent)}%)</span>`
+        ).join('');
+        const badges = (sc.homepage?.trust_badges || []).map((b) =>
+          `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px]">${esc(b)}</span>`
+        ).join('');
+
+        $('storeCopyBox').innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base">${esc(sc.brand_name)}</h3>
+                <p class="text-xs text-slate-600">${esc(sc.tagline)}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${tiers}</div>
+            </div>
+            <div class="border-t border-slate-100 pt-2.5 text-xs space-y-1">
+              <div><span class="font-semibold">Hero:</span> ${esc(sc.homepage?.hero_title)} — <span class="text-slate-600">${esc(sc.homepage?.hero_subtitle)}</span> <span class="ml-1 px-2 py-0.5 rounded bg-slate-900 text-white text-[11px]">${esc(sc.homepage?.cta_text)}</span></div>
+              <div class="flex flex-wrap gap-1.5 pt-1">${badges}</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">${cols}</div>
+          </div>
+        `;
+      }
+
+      const items = state.data?.productContents || [];
+      if (items.length === 0) {
+        $('productContentList').innerHTML = `<p class="text-xs text-slate-500 p-3">Chưa có file trong 02-content/products/</p>`;
+        $('productContentDetail').innerHTML = `<p class="text-xs text-slate-500">Chọn một sản phẩm bên trái để xem chi tiết.</p>`;
+        return;
+      }
+
+      if (state.selectedProductIndex >= items.length) state.selectedProductIndex = 0;
+
+      $('productContentList').innerHTML = items.map((item, idx) => {
+        const id = item.product_id || item.file;
+        const isHero = state.heroSet.has(id);
+        const active = idx === state.selectedProductIndex;
+        const titleLen = (item.title || '').length;
+        return `
+          <button type="button" data-prod-idx="${idx}" class="w-full text-left p-2.5 rounded-lg border transition ${
+            active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 hover:bg-slate-50'
+          }">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-mono font-semibold">${esc(id)} ${isHero ? '&#9733;' : ''}</span>
+              <span class="${titleLen <= 70 ? (active ? 'text-emerald-300' : 'text-emerald-700') : 'text-red-500'}">${titleLen}/70</span>
+            </div>
+            <div class="text-xs font-medium mt-1 line-clamp-2">${esc(item.title || '(No title)')}</div>
+          </button>
+        `;
+      }).join('');
+
+      $('productContentList').querySelectorAll('button[data-prod-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedProductIndex = Number(btn.dataset.prodIdx);
+          renderGate2();
+        });
+      });
+
+      const p = items[state.selectedProductIndex];
+      const titleLen = (p.title || '').length;
+      const seoTitle = p.seo?.title || '';
+      const seoDesc = p.seo?.description || '';
+      const tags = p.seo?.tags || [];
+      const bullets = (p.bullets || []).map((b) => `<li>${esc(b)}</li>`).join('');
+      const faqs = (p.faq || []).map((f) => `
+        <div class="border border-slate-200 rounded p-2.5 bg-slate-50">
+          <div class="font-semibold text-xs text-slate-900">Q: ${esc(f.q)}</div>
+          <div class="text-xs text-slate-600 mt-1">A: ${esc(f.a)}</div>
+        </div>
+      `).join('');
+
+      const htmlSafeFrame = `
+        <iframe
+          sandbox=""
+          class="w-full h-72 border border-slate-200 rounded-lg bg-white"
+          srcdoc="${esc(`<!DOCTYPE html><html><head><style>body{font-family:system-ui,sans-serif;font-size:14px;line-height:1.5;color:#111;padding:12px;margin:0}img{max-width:100%;height:auto}</style></head><body>${p.description_html || ''}</body></html>`)}"
+        ></iframe>
+      `;
+
+      $('productContentDetail').innerHTML = `
+        <div class="space-y-4">
+          <div class="border-b border-slate-200 pb-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-100">${esc(p.product_id)}</span>
+              <span class="text-xs font-medium ${titleLen <= 70 ? 'text-emerald-700' : 'text-red-600'}">Title: ${titleLen}/70 ký tự</span>
+            </div>
+            <h3 class="text-base font-bold mt-1.5">${esc(p.title)}</h3>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase text-slate-500 mb-1.5">Bullets (${(p.bullets || []).length})</h4>
+            <ul class="list-disc pl-5 text-xs space-y-1 text-slate-800">${bullets}</ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1 text-xs">
+            <div class="flex justify-between">
+              <span class="font-semibold">SEO Title</span>
+              <span class="${seoTitle.length <= 60 ? 'text-emerald-700' : 'text-red-600'}">${seoTitle.length}/60</span>
+            </div>
+            <div class="text-slate-800">${esc(seoTitle)}</div>
+            <div class="flex justify-between pt-1.5">
+              <span class="font-semibold">SEO Description</span>
+              <span class="${seoDesc.length <= 160 ? 'text-emerald-700' : 'text-red-600'}">${seoDesc.length}/160</span>
+            </div>
+            <div class="text-slate-600">${esc(seoDesc)}</div>
+            <div class="pt-1.5 flex flex-wrap gap-1">
+              ${tags.map((t) => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px]">${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="text-xs font-semibold uppercase text-slate-500">Description HTML</h4>
+              <button type="button" id="toggleHtmlBtn" class="text-xs text-blue-600 hover:underline">
+                ${state.showRawHtml ? 'Xem Preview' : 'Xem HTML thô'}
+              </button>
+            </div>
+            ${state.showRawHtml
+              ? `<pre class="bg-slate-900 text-slate-100 rounded-lg p-3 text-xs overflow-x-auto max-h-72">${esc(p.description_html || '')}</pre>`
+              : htmlSafeFrame}
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase text-slate-500 mb-1.5">FAQ (${(p.faq || []).length})</h4>
+            <div class="space-y-2">${faqs}</div>
+          </div>
+        </div>
+      `;
+
+      $('toggleHtmlBtn')?.addEventListener('click', () => {
+        state.showRawHtml = !state.showRawHtml;
+        renderGate2();
+      });
+    }
+
+    function renderGate3() {
+      const domain = state.data?.store?.shopify_domain;
+      $('previewUrlHint').innerHTML = domain
+        ? `Shopify Admin / Preview: <a href="https://${esc(domain)}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">https://${esc(domain)}</a>`
+        : 'Chưa điền shopify_domain trong store.json';
+
+      const mappings = state.data?.draftMap?.mappings || [];
+      if (mappings.length === 0) {
+        $('draftMapBody').innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500">Chưa có 03-theme/draft-map.json</td></tr>`;
+        return;
+      }
+
+      $('draftMapBody').innerHTML = mappings.map((m) => {
+        const conf = m.confidence || 'low';
+        const isLow = conf === 'low';
+        const confCls = conf === 'high'
+          ? 'bg-emerald-100 text-emerald-800'
+          : conf === 'medium'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-red-600 text-white font-bold';
+        return `
+          <tr class="${isLow ? 'bg-red-50' : 'hover:bg-slate-50'}">
+            <td class="p-3">
+              <input type="checkbox" data-map-id="${esc(m.product_id)}" ${m.confirmed ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300" />
+            </td>
+            <td class="p-3 font-mono font-semibold">${esc(m.product_id)}</td>
+            <td class="p-3">${esc(m.research_title)}</td>
+            <td class="p-3 font-medium ${isLow ? 'text-red-800' : ''}">${esc(m.shopify_draft_title)}</td>
+            <td class="p-3 font-mono text-[11px] text-slate-600">${esc(m.shopify_draft_gid)}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded uppercase text-[11px] ${confCls}">${esc(conf)}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderGate4() {
+      $('anglesView').textContent = state.data?.anglesMd || '(Chưa có 04-ads/angles.md)';
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      renderPipeline(state.data);
+      renderGate1();
+      renderGate2();
+      renderGate3();
+      renderGate4();
+    }
+
+    async function loadStore(name, switchToStepTab = false) {
+      try {
+        const data = await api(`/api/stores/${encodeURIComponent(name)}`);
+        state.currentStore = name;
+        state.data = data;
+        const st = data.status || {};
+        const chosen = Array.isArray(st.chosen_products)
+          ? st.chosen_products
+          : st.chosen_product
+            ? [st.chosen_product]
+            : [];
+        state.chosenSet = new Set(chosen);
+        state.heroSet = new Set(Array.isArray(st.hero_products) ? st.hero_products : []);
+        state.selectedProductIndex = 0;
+
+        if (switchToStepTab) {
+          setTab(stepTabForStatus(st.step));
+        }
+        renderAll();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function loadStoreList(switchTab = true) {
+      try {
+        const res = await api('/api/stores');
+        state.stores = res.stores || [];
+        const select = $('storeSelect');
+        if (state.stores.length === 0) {
+          select.innerHTML = `<option value="">(Không tìm thấy store hợp lệ)</option>`;
+          return;
+        }
+        select.innerHTML = state.stores.map((s) =>
+          `<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.status?.step || '?')})</option>`
+        ).join('');
+
+        const target = state.stores.some((s) => s.name === state.currentStore)
+          ? state.currentStore
+          : state.stores[0].name;
+        select.value = target;
+        await loadStore(target, switchTab);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    $('storeSelect').addEventListener('change', (e) => {
+      if (e.target.value) loadStore(e.target.value, true);
+    });
+    $('refreshBtn').addEventListener('click', () => loadStoreList(false));
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    ['filterMarkup', 'filterCategory', 'filterEmerging'].forEach((id) => {
+      $(id).addEventListener('change', renderGate1);
+    });
+
+    $('copyPromptBtn').addEventListener('click', async () => {
+      const text = $('nextPromptText').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Đã copy prompt cho AGY!');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Đã copy prompt cho AGY!');
+      }
+    });
+
+    $('approveGate1Btn').addEventListener('click', async () => {
+      if (!state.currentStore) return;
+      try {
+        await api(`/api/stores/${encodeURIComponent(state.currentStore)}/gate1`, {
+          method: 'POST',
+          body: JSON.stringify({
+            chosen_products: [...state.chosenSet],
+            hero_products: [...state.heroSet],
+          }),
+        });
+        showToast('Đã lưu chọn lọc & duyệt Gate 1 -> chuyển sang 02-content!');
+        await loadStoreList(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    $('approveGate2Btn').addEventListener('click', async () => {
+      if (!state.currentStore) return;
+      try {
+        await api(`/api/stores/${encodeURIComponent(state.currentStore)}/gate2`, { method: 'POST' });
+        showToast('Đã duyệt Gate 2 -> chuyển sang 03-theme!');
+        await loadStoreList(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    $('approveMappingBtn').addEventListener('click', async () => {
+      if (!state.currentStore) return;
+      const confirmedIds = [...$('draftMapBody').querySelectorAll('input[data-map-id]:checked')]
+        .map((el) => el.dataset.mapId);
+      try {
+        await api(`/api/stores/${encodeURIComponent(state.currentStore)}/mapping/approve`, {
+          method: 'POST',
+          body: JSON.stringify({ confirmed_ids: confirmedIds }),
+        });
+        showToast('Đã xác nhận Mapping (mapping_approved: true)!');
+        await loadStoreList(false);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    $('approveGate3Btn').addEventListener('click', async () => {
+      if (!state.currentStore) return;
+      try {
+        await api(`/api/stores/${encodeURIComponent(state.currentStore)}/gate3`, { method: 'POST' });
+        showToast('Đã duyệt Gate 3 -> chuyển sang 04-ads!');
+        await loadStoreList(true);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    setTab('gate1');
+    loadStoreList(true);
+  </script>
+</body>
+</html>

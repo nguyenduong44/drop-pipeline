@@ -1,0 +1,11 @@
+{
+  "name": "drop-workspace",
+  "private": true,
+  "description": "DROP Niche Store workspace & local review dashboard",
+  "scripts": {
+    "dashboard": "node tools/dashboard/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
