@@ -25,11 +25,24 @@ Tất cả 3 Hero vẫn giữ nguyên trạng thái `DRAFT`, giữ nguyên DSers
 4. **Homepage Hero Banner (`3000x1400`, không chữ, không cartoon):**
    - Đã tạo, crop chuẩn **`3000x1400`** (`READY`), upload lên Shopify Files (`gid://shopify/MediaImage/47187235537192`, `shopify://shop_images/pawhaven-hero-banner-3000x1400.jpg`) và gắn vào section `hero_G7CAX9` (`image_1`) trong Dwell Draft `#192455835944`.
 
+### TASK 2 — 5 Trang Policy (US English) & Gắn vào Footer Dwell Draft (DONE)
+Đã tạo/cập nhật và publish đủ 5 trang trong Shopify Admin (chỉ dùng thông tin thật: `PawHaven`, `wrd31s-rx.myshopify.com`, `nguyenduong1477@gmail.com`, xử lý `1–3` ngày làm việc, giao US có tracking `7–12` ngày, hoàn tiền `5–10` ngày, phản hồi `24–48` giờ làm việc, địa chỉ `"Contact us by email"`, không bịa địa chỉ/số điện thoại):
+- **Privacy Policy:** `/pages/privacy-policy` (`gid://shopify/Page/166887850280`, `isPublished: true`)
+- **Terms of Service:** `/pages/terms-of-service` (`gid://shopify/Page/166887883048`, `isPublished: true`)
+- **Shipping Policy:** `/pages/shipping-policy` (`gid://shopify/Page/166887915816`, `isPublished: true`)
+- **Return & Refund Policy:** `/pages/return-refund-policy` (`gid://shopify/Page/166887948584`, `isPublished: true`)
+- **Contact Us:** `/pages/contact` (`gid://shopify/Page/166788301096`, `isPublished: true`)
+- **Footer Dwell (`sections/footer-group.json`):** Đã gắn link cả 5 trang Policy (cột `Customer Care` + `Policies`) và 5 Collection (cột `Shop`), `shopify theme check` **0 errors**, đã push lên Dwell Draft `#192455835944` (`unpublished`). *(Lưu ý: Shopify MCP token hiện chưa có scope `read_legal_policies`/`write_legal_policies` hoặc `read_online_store_navigation` để ghi thẳng vào Settings > Policies / Navigation Menu, nên các trang đã được tạo chuẩn tại Online Store > Pages và gắn link trực tiếp trên Footer Dwell.)*
+
+### TASK 3 — Automatic Discounts Mix & Match (BLOCKED BY SHOPIFY APP SCOPE)
+- Khi kiểm tra `automaticDiscountNodes`, Shopify Admin API trả về `ACCESS_DENIED`: token MCP hiện tại chỉ có 10 scopes (`read/write_products`, `read/write_content`, `read/write_themes`, `read/write_files`, `read/write_metaobjects`) và **thiếu `read_discounts` + `write_discounts`** (đồng thời Task 5 cũng cần `read_publications` + `write_publications` để publish sản phẩm ra kênh Online Store).
+- Do không được phép bypass quyền truy cập, Task 3 được ghi nhận **BLOCKED** để user cấp thêm scope cho Custom App hoặc tạo 2 Automatic Discounts trực tiếp trong Shopify Admin -> Discounts:
+  - Tier 1: Amount off order/products — Minimum quantity **2** -> **15% off**, applies to all PawHaven products, **no combinations/stacking**.
+  - Tier 2: Amount off order/products — Minimum quantity **3** -> **20% off**, applies to all PawHaven products, **no combinations/stacking** (higher tier applies automatically at 3+).
+
 ## Tiếp theo
-- TASK 2: Tạo 5 trang Policy (US English) & gắn vào Footer Dwell Draft.
-- TASK 3: Tạo 2 Automatic Discounts Mix & Match (2 món -15%, 3+ món -20%).
-- TASK 4: Clean media cho 7 sản phẩm còn lại + sửa copy `pet-13` (flannel blanket, bỏ "Leaf Shape").
-- TASK 5: Verify tổng thể, Active 10 sản phẩm + Publish Online Store + Publish Dwell `#192455835944` (giữ nguyên password store).
+- TASK 4: Clean media cho 7 sản phẩm còn lại (`pet-02`, `pet-03`, `pet-06`, `pet-09`, `pet-13`, `pet-16`, `pet-18`) + sửa copy `pet-13` (flannel paw-print blanket, bỏ "Leaf Shape").
+- TASK 5: Dừng kiểm tra theo quy định nếu thiếu Automatic Discounts Active (hoặc sau khi user tạo xong 2 discounts & cấp scope `write_publications`).
 
 ## Đang kẹt gì
 Không có.
