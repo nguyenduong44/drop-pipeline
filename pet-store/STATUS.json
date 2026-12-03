@@ -1,10 +1,25 @@
 {
   "store": "pet-store",
   "mode": "niche-store",
-  "step": "01-research",
-  "status": "todo",
-  "chosen_products": [],
-  "hero_products": [],
+  "step": "02-content",
+  "status": "waiting_approval",
+  "chosen_products": [
+    "pet-04",
+    "pet-05",
+    "pet-09",
+    "pet-12",
+    "pet-06",
+    "pet-03",
+    "pet-02",
+    "pet-13",
+    "pet-16",
+    "pet-18"
+  ],
+  "hero_products": [
+    "pet-04",
+    "pet-05",
+    "pet-12"
+  ],
   "mapping_approved": false,
-  "updated_at": "2026-12-01"
+  "updated_at": "2026-12-03"
 }

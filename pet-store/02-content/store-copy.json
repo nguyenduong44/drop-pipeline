@@ -1,0 +1,51 @@
+{
+  "brand_name": "PawHaven",
+  "tagline": "Safer car rides, calmer naps, and cleaner sofas for dogs and their humans",
+  "collections": [
+    {
+      "handle": "travel-and-car",
+      "title": "Travel & Car",
+      "description": "Seat belt tethers, escape-resistant harnesses, waterproof car seat covers, cooling booster beds, and clip-on travel bowls built for daily drives and weekend road trips."
+    },
+    {
+      "handle": "beds-and-comfort",
+      "title": "Beds & Comfort",
+      "description": "Washable sofa protector beds, self-cooling summer mats, and quilted floor blankets that keep fur off your furniture while giving your dog joint-friendly rest."
+    },
+    {
+      "handle": "grooming-and-care",
+      "title": "Grooming & Care",
+      "description": "Gentle silicone bath tools designed to lather shampoo evenly, lift loose undercoat hair, and shorten bath-time cleanup at home."
+    },
+    {
+      "handle": "toys-and-play",
+      "title": "Toys & Play",
+      "description": "Soft plush squeaker companions made for fetch, gentle chewing, and cozy nap-time comfort."
+    }
+  ],
+  "bundle_offer": {
+    "tiers": [
+      {
+        "min_qty": 2,
+        "discount_percent": 15,
+        "label": "Mix & Match Any 2 Items: Save 15%"
+      },
+      {
+        "min_qty": 3,
+        "discount_percent": 20,
+        "label": "Mix & Match Any 3+ Items: Save 20%"
+      }
+    ]
+  },
+  "homepage": {
+    "hero_title": "Everyday Gear for Calm Car Rides and Fur-Free Sofas",
+    "hero_subtitle": "Shop escape-resistant harnesses, shock-absorbing car seat belts, cooling mats, and washable sofa beds tested for daily life with dogs. Mix and match any 2 items for 15% off or 3+ items for 20% off.",
+    "cta_text": "Shop Best Sellers",
+    "trust_badges": [
+      "30-Day Money-Back Guarantee",
+      "Tracked Shipping Worldwide",
+      "Washable & Pet-Safe Materials",
+      "Mix & Match: Save Up to 20%"
+    ]
+  }
+}

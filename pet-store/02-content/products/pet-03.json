@@ -1,0 +1,55 @@
+{
+  "product_id": "pet-03",
+  "title": "Cooling Dog Car Booster Seat Bed for Center Console",
+  "bullets": [
+    "Breathable cool-touch liner draws trapped warmth away so small and medium dogs stay relaxed in warm cabins.",
+    "Raised plush bolsters surround your dog on turns and braking while letting them enjoy the view beside you.",
+    "Built-in safety tether clips to your dog's harness while headrest and console straps anchor the seat in place.",
+    "Fits front center armrests or passenger seats and doubles as a cozy travel bed inside hotel rooms.",
+    "Removable fabric cover washes cold on gentle to clear road dust, fur, and paw marks."
+  ],
+  "description_html": "<p>Hot car cabins and sliding leather seats make road trips stressful for small dogs. This cooling booster car bed wraps your pup in supportive bolsters while wicking heat away through a breathable top layer.</p><h3>Calm Co-Pilot Comfort</h3><ul><li><strong>Cool-Touch Surface:</strong> Breathable summer-friendly textile relieves cabin stuffiness on sunny afternoon errands.</li><li><strong>Dual Anchor Straps:</strong> Adjustable elastic bands strap securely around center consoles or passenger headrests.</li><li><strong>Built-In Harness Tether:</strong> Internal safety clip prevents curious pups from stepping onto the driver's lap.</li><li><strong>Home &amp; Hotel Ready:</strong> Unclips in seconds to carry inside so your dog sleeps in a familiar bed wherever you stay.</li></ul><h3>Care</h3><p>Remove the inner cushion insert, machine wash the cover cold on gentle, and line dry.</p>",
+  "seo": {
+    "title": "Cooling Dog Car Booster Seat Bed | PawHaven",
+    "description": "Keep your dog cool and secure on car rides with a bolstered cooling booster seat bed featuring safety tether and console straps.",
+    "tags": [
+      "dog-car-seat",
+      "cooling-dog-car-bed",
+      "console-dog-booster",
+      "travel-and-car"
+    ]
+  },
+  "faq": [
+    {
+      "q": "Where can I install this car seat bed?",
+      "a": "It fits standard front center consoles, front passenger seats, and rear bench seats using its adjustable anchor straps."
+    },
+    {
+      "q": "How does the cooling fabric work?",
+      "a": "The moisture-wicking, high-airflow surface pulls heat away from your dog's coat passively without plugs, water, or freezing."
+    },
+    {
+      "q": "Does it come with a leash clip inside the bed?",
+      "a": "Yes. An integrated safety tether attaches directly to your dog's harness D-ring so they stay settled inside the booster."
+    },
+    {
+      "q": "Can I use it outside the car as an everyday bed?",
+      "a": "Yes. Its non-slip base grips tile, wood floors, and hotel carpets cleanly."
+    },
+    {
+      "q": "How do I wash road dirt or fur off it?",
+      "a": "Unzip and wash the outer fabric cold on a gentle cycle, then line dry completely before reassembling."
+    }
+  ],
+  "sections": {
+    "hero": "A cool, raised front-row perch that keeps small dogs calm and out of your lap.",
+    "benefit_grid": [
+      "Cool-touch breathable liner reduces cabin heat",
+      "Raised bolsters cushion sudden car turns",
+      "Safety tether + headrest and console straps",
+      "Doubles as a portable travel bed indoors"
+    ],
+    "social_proof": "Built for weekend drivers, toy breeds, and dogs prone to travel restlessness.",
+    "guarantee": "Backed by PawHaven's 30-day money-back guarantee."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "product_id": "pet-05",
+  "title": "Escape-Proof Breathable Mesh No-Pull Dog Harness",
+  "bullets": [
+    "Three-strap chest and belly frame sits securely behind the ribcage so Houdini dogs cannot back out mid-walk.",
+    "Soft breathable air-mesh lining keeps air flowing along your dog's chest during brisk walks and warm afternoons.",
+    "Dual D-rings give you both a front chest clip to curb pulling and a rear D-ring for relaxed casual strolls.",
+    "Six adjustable sliders and quick-release side buckles let you dial in a snug fit without pulling straps over your dog's ears.",
+    "Padded top handle gives immediate control at crosswalks, vet waiting rooms, and car door openings."
+  ],
+  "description_html": "<p>Traditional Y-harnesses leave wide gaps behind the front legs where anxious or nimble dogs slip free in seconds. This three-point escape-proof harness wraps cleanly around the neck, chest, and narrower waist behind the ribs so your dog stays safely tethered.</p><h3>Why Dog Parents Switch to 3-Strap Support</h3><ul><li><strong>Anti-Escape Belly Strap:</strong> An extra adjustable waist belt locks behind the ribcage to block backing-out escapes.</li><li><strong>Choke-Free Chest Padding:</strong> Spreads leash tension evenly across the sternum instead of pressing on the trachea.</li><li><strong>Cool Air-Mesh Shell:</strong> Lightweight perforated fabric dries fast after rain or lake splashes.</li><li><strong>Quick Step-In Fit:</strong> Snap buckles open flat so leash-shy dogs never feel trapped while gearing up.</li></ul><h3>Care Instructions</h3><p>Hand wash with cold water and mild detergent, then air dry flat before the next walk.</p>",
+  "size_chart_html": "<table><thead><tr><th>Size</th><th>Chest Girth</th><th>Neck</th><th>Typical Weight</th></tr></thead><tbody><tr><td>S</td><td>14–20 in</td><td>11–16 in</td><td>8–18 lbs</td></tr><tr><td>M</td><td>18–25 in</td><td>14–19 in</td><td>18–35 lbs</td></tr><tr><td>L</td><td>23–32 in</td><td>17–24 in</td><td>35–65 lbs</td></tr><tr><td>XL</td><td>28–39 in</td><td>20–28 in</td><td>65–95 lbs</td></tr></tbody></table>",
+  "seo": {
+    "title": "Escape-Proof Breathable No-Pull Dog Harness | PawHaven",
+    "description": "Stop backing-out escapes with a three-strap breathable mesh dog harness, front no-pull clip, and padded handle. Bundle 2+ PawHaven items for 15% off.",
+    "tags": [
+      "escape-proof-harness",
+      "no-pull-dog-harness",
+      "breathable-mesh-harness",
+      "travel-and-car",
+      "hero-product"
+    ]
+  },
+  "faq": [
+    {
+      "q": "How does the third strap stop a dog from backing out?",
+      "a": "The third belly strap adjusts to sit snugly behind the ribcage where your dog's torso narrows, preventing the harness from sliding forward over their shoulders."
+    },
+    {
+      "q": "How should I measure my dog between sizes?",
+      "a": "Measure around the deepest part of the ribcage and leave room for two flat fingers under the tape. If your dog sits at the top of a size range, choose the larger size."
+    },
+    {
+      "q": "Does this harness work with a car seat belt tether?",
+      "a": "Yes. Clip your PawHaven car seat belt directly to the heavy-duty back D-ring or grab handle loop during rides."
+    },
+    {
+      "q": "Can cats or small breeds wear it?",
+      "a": "Yes. Size S adjusts tightly enough for small dogs and harness-trained cats weighing 8 pounds and up."
+    },
+    {
+      "q": "What if the size does not fit right when it arrives?",
+      "a": "You are covered by our 30-day fit and happiness guarantee for an easy exchange or refund."
+    }
+  ],
+  "sections": {
+    "hero": "Walk energetic pullers and escape artists with calm, choke-free control.",
+    "benefit_grid": [
+      "Three-strap geometry blocks backward escapes",
+      "Front no-pull clip + back casual walk D-ring",
+      "Breathable mesh prevents heat buildup",
+      "Quick-snap buckles and control handle"
+    ],
+    "social_proof": "Built for anxious rescues, puppies in training, and daily neighborhood walkers.",
+    "guarantee": "Covered by our 30-day money-back and size exchange guarantee."
+  }
+}

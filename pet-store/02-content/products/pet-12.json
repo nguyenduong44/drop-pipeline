@@ -1,0 +1,60 @@
+{
+  "product_id": "pet-12",
+  "title": "Self-Cooling Ice-Silk Dog and Cat Mat",
+  "bullets": [
+    "Pressure-activated cool-touch fabric pulls trapped body heat away the moment your dog lies down.",
+    "Works passively without electricity, water, or freezer prep so your dog stays comfortable indoors and outdoors.",
+    "Breathable layered weave wicks moisture and stays dry against short and thick coats alike.",
+    "Folds flat in seconds to tuck inside crates, travel bags, couch cushions, or back car seats.",
+    "Machine-washable construction clears mud and fur quickly after sunny patio naps."
+  ],
+  "description_html": "<p>Dogs overheat fast on thick rugs and sun-warmed car seats. This self-cooling ice-silk mat lowers surface warmth naturally through high-thermal-conductivity yarn and airy inner padding.</p><h3>Cool Comfort Anywhere Your Dog Relaxes</h3><ul><li><strong>Instant Contact Cooling:</strong> Cool-touch top fabric absorbs excess heat without soggy gel packs or power cords.</li><li><strong>Soft Cushion Support:</strong> Breathable quilted core eases pressure on elbows and hips on hardwood or tile floors.</li><li><strong>Non-Slip Gripped Base:</strong> Dotted backing keeps the mat flat when large dogs step on and off.</li><li><strong>Travel-Ready Weight:</strong> Rolls up compactly for café patios, camping tents, crates, and road trips.</li></ul><h3>Washing &amp; Care</h3><p>Machine wash cold on a gentle cycle and air dry flat away from high heat to preserve the cooling fibers.</p>",
+  "seo": {
+    "title": "Self-Cooling Ice-Silk Dog & Cat Mat | PawHaven",
+    "description": "Keep dogs cool without electricity or gel leaks using a breathable, washable ice-silk cooling mat for floors, crates, sofas, and car seats.",
+    "tags": [
+      "dog-cooling-mat",
+      "summer-pet-bed",
+      "ice-silk-pet-pad",
+      "beds-and-comfort",
+      "hero-product"
+    ]
+  },
+  "faq": [
+    {
+      "q": "Do I need to freeze the mat or add water first?",
+      "a": "No. The ice-silk weave activates automatically on skin and coat contact to draw heat away, so it works straight out of the box."
+    },
+    {
+      "q": "Is it safe if my dog scratches or chews at their bed?",
+      "a": "Unlike gel-filled mats that leak messy chemicals when punctured, this textile pad contains dry breathable fiberfill that stays safe and intact."
+    },
+    {
+      "q": "Can I wash it in my home washing machine?",
+      "a": "Yes. Wash on a gentle cold cycle and lay flat to air dry. Avoid bleach or high-temperature tumble drying."
+    },
+    {
+      "q": "Where can I place the cooling mat?",
+      "a": "Use it on tile or wood floors, inside wire crates, on couch cushions, or across the back seat during summer car trips."
+    },
+    {
+      "q": "How do I pick the right size for my pet?",
+      "a": "Measure your dog from nose to the base of the tail while stretched out, then choose a mat slightly longer so their chest and belly rest fully on the cool fabric."
+    },
+    {
+      "q": "What if my pet prefers another bed?",
+      "a": "Every order includes a 30-day money-back guarantee so you can test it risk-free at home."
+    }
+  ],
+  "sections": {
+    "hero": "Instant heat relief for panting pups on warm floors, sofas, and summer road trips.",
+    "benefit_grid": [
+      "Passive ice-silk cooling with zero electricity or gel",
+      "Breathable quilted core cushions joints",
+      "Folds flat for crates, patios, and car rides",
+      "Machine-washable cold and quick air dry"
+    ],
+    "social_proof": "Top-rated summer comfort essential designed for double-coated breeds, seniors, and apartment dogs.",
+    "guarantee": "Backed by PawHaven's 30-day money-back guarantee."
+  }
+}
