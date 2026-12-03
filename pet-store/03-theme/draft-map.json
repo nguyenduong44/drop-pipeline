@@ -6,7 +6,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631870248",
       "shopify_draft_title": "Dog Seat Belt for Car,Dog Car Harness Seatbelt Adjustable with Elastic Bungee Buffer, 2in1 Pet Leash Restraint Dog Safety Tether",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-05",
@@ -14,7 +14,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631903016",
       "shopify_draft_title": "Anti-pull pet harness, escape-proof cat and dog harness with three-dimensional wings, dog leash supplies for pets",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-09",
@@ -22,7 +22,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531632001320",
       "shopify_draft_title": "Double-Sided Waterproof Dog Bed Cover Pet Blanket Sofa Couch Furniture Protector For Dogs",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-12",
@@ -30,7 +30,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631247656",
       "shopify_draft_title": "Dog Cooling Mat Summer Pet Cold Bed Extra Large For Small Big Dogs Pet Accessories Cat Durable Blanket Sofa Cat Ice Pad Blanket",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-06",
@@ -38,7 +38,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631968552",
       "shopify_draft_title": "Silicone Foldable Macaron Colored Pet Bowl Collapsible Portable Travel Water Food Dish Universal Feeding Bowl For Dogs Cats",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-03",
@@ -46,7 +46,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631804712",
       "shopify_draft_title": "Center Console Dog Car Seat Center Console Dog Bed Portable Armrest Booster Seat Non-slip Dog Protection Seat With Cooler Mat",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-02",
@@ -54,7 +54,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631771944",
       "shopify_draft_title": "Winter Dog Car Seat Mat with Thick Non-Slip Bottom for SUV Sedan Truck Bed - Warmth for Road Trips And Machine Washable",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-13",
@@ -62,7 +62,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631313192",
       "shopify_draft_title": "2PCS Soft Fluffy High Quality Dog Blanket Flannel Dog Sleeping Blanket Paw Print Pattern Pet Mat Warm Comfortable Cat Blanket",
       "confidence": "medium",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-16",
@@ -70,7 +70,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631345960",
       "shopify_draft_title": "Pet Dog Shampoo Brush 2.7oz 80ml Cat Massage Comb Grooming Scrubber  for Bathing Short Hair Soft Silicone Rubber",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "product_id": "pet-18",
@@ -78,7 +78,7 @@
       "shopify_draft_gid": "gid://shopify/Product/15531631378728",
       "shopify_draft_title": "Eco - Friendly Plush Duck Dog Toy with Squeaker for Chewing and Teething - Interactive Pet Supplies Cat Dog Toys",
       "confidence": "high",
-      "confirmed": false
+      "confirmed": true
     }
   ]
 }
