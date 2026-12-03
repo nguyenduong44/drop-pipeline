@@ -41,3 +41,10 @@
 
 7. **Một store, một folder:** Không dùng chung file giữa các store.
    Store mới thì copy `_templates/store-template/`, không copy từ store cũ.
+
+8. **Media & Scarcity (Ảnh/Video & Tồn kho thật):**
+   - Toàn bộ ảnh và video sản phẩm phải tỉ lệ `1:1`, chuẩn `1000x1000` px
+     (tối thiểu `500x500` px), gắn wordmark/watermark của brand ở 1 góc,
+     KHÔNG che sản phẩm. Hero banner chuẩn `3000x1400` px.
+   - Chỉ hiển thị urgency `"Only N left at this price"` khi tồn kho thực tế
+     trên Shopify `< 20`; CẤM tạo khan hiếm giả (fake scarcity).

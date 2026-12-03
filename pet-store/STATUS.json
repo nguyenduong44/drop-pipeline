@@ -1,7 +1,7 @@
 {
   "store": "pet-store",
   "mode": "niche-store",
-  "step": "02-content",
+  "step": "03-theme",
   "status": "waiting_approval",
   "chosen_products": [
     "pet-04",

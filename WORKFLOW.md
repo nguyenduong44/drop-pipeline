@@ -42,18 +42,40 @@ User nhắn `ok, qua bước tiếp` thì đọc lại `STATUS.json`.
 ## Bước 3 — Build store (`03-theme`)
 
 - **Skill:** Đọc `skills/shopify/SKILL.md` trước khi làm; dùng Shopify MCP + Shopify CLI.
+- **Theme & Brand:** Chỉ dùng theme draft theo `store.json` (VD: **Dwell** đã cài sẵn dạng Draft; KHÔNG cài/pull Dawn). Đọc `03-theme/ui-reference/BRAND.md` trước khi sửa theme.
 - **Thứ tự:**
   1. Kiểm tra DSers đã push đủ Draft lên Shopify chưa; thiếu thì DỪNG.
   2. Dùng Shopify MCP lấy danh sách tất cả Draft, tự động khớp với
      `chosen_products` và ghi ra `03-theme/draft-map.json` (đúng `_templates/draft-map.schema.json`).
      Nếu `mapping_approved` chưa là `true` trong `STATUS.json`, cập nhật
      `waiting_approval` và DỪNG chờ user xác nhận mapping.
-  3. Khi mapping đã duyệt (`mapping_approved: true`): chạy vòng lặp update từng Draft
-     theo `02-content/products/<product_id>.json`, gán vào đúng Collection,
+  3. Khi mapping đã duyệt (`mapping_approved: true`): lặp update từng Draft theo
+     `02-content/products/<product_id>.json` (bổ sung `price`, `compare_at_price`,
+     `variants`, `icon_with_text[]`, `collapsible_rows[]`, `inventory_urgency`
+     từ `research.json` / DSers variants; chỉ hiện `"Only N left at this price"`
+     khi tồn kho thật `< 20`), gán vào đúng Collection, chuẩn hóa media `1:1`
+     `1000x1000` (tối thiểu `500x500`, gắn watermark brand ở góc không che SP),
      giữ nguyên variants + SKU DSers và giữ trạng thái `DRAFT`.
-  4. Chạy `shopify theme pull` về `03-theme/theme/`, áp `02-content/store-copy.json`
-     (trang chủ + khối Mix & Match bundle + template sản phẩm chuẩn mobile),
-     chạy Theme Check, push `shopify theme push --unpublished`. KHÔNG tự publish.
+  4. Chạy `shopify theme pull` từ **Dwell draft theme** về `03-theme/theme/`,
+     chỉ dùng **Dwell standard sections** (không cài app bên thứ 3):
+     - **Homepage:** Announcement bar (Mix & Match) > Hero banner (`3000x1400`) >
+       Icon-with-text trust row > 3 Hero products > Multirow (4 collections) >
+       Multicolumn Why `<Brand>` > Mix & Match bundle section > Reviews >
+       FAQ collapsible > Footer.
+     - **Product page:** 1:1 carousel thumbnail gallery > Product information block >
+       Multirow from `description_html` > Multicolumn benefit grid >
+       FAQ collapsible (từ product `faq`) > Reviews > Mix & Match / Related products.
+     - **Bundles (không app trả phí):** Dùng section bundle trên Dwell
+       (`"Complete the set"`, checkbox add-to-cart cùng lúc) + tạo tay
+       **Shopify automatic discount** trong Shopify Admin đúng tier `store-copy.json`
+       (mua 2 giảm 15%, mua 3+ giảm 20%).
+     - Chạy Theme Check, push `shopify theme push --unpublished`. KHÔNG tự publish.
+  5. **Policies checklist (bắt buộc trước khi Publish — tiếng Anh cho khách US trong Shopify Admin, gắn link đầy đủ ở Footer, tham chiếu `03-theme/policies.md`):**
+     - [ ] Privacy Policy
+     - [ ] Terms of Service
+     - [ ] Shipping Policy
+     - [ ] Return/Refund Policy (30-day)
+     - [ ] Contact page
 - **GATE 3:** Dừng (`waiting_approval`) chờ user xem preview desktop/mobile
   và tự bấm Publish.
 

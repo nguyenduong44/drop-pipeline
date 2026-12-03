@@ -3,13 +3,154 @@
   "type": "object",
   "required": ["product_id", "title", "bullets", "description_html", "seo", "faq"],
   "properties": {
-    "product_id": {"type": "string", "description": "ID trong research.json / candidates.md, vd bag-01"},
-    "title": {"type": "string", "maxLength": 70},
-    "bullets": {"type": "array", "minItems": 4, "maxItems": 5, "items": {"type": "string"}},
-    "description_html": {"type": "string"},
-    "size_chart_html": {"type": "string"},
-    "seo": {"type": "object", "required": ["title", "description"], "properties": {"title": {"type": "string", "maxLength": 60}, "description": {"type": "string", "maxLength": 160}, "tags": {"type": "array", "items": {"type": "string"}}}},
-    "faq": {"type": "array", "minItems": 5, "maxItems": 6, "items": {"type": "object", "required": ["q", "a"], "properties": {"q": {"type": "string"}, "a": {"type": "string"}}}},
-    "sections": {"type": "object", "properties": {"hero": {"type": "string"}, "benefit_grid": {"type": "array", "items": {"type": "string"}}, "social_proof": {"type": "string"}, "guarantee": {"type": "string"}}}
+    "product_id": {
+      "type": "string",
+      "description": "ID trong research.json / candidates.md, vd bag-01"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 70
+    },
+    "price": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Optional: retail price (USD)"
+    },
+    "compare_at_price": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "Optional: compare-at price (USD)"
+    },
+    "variants": {
+      "type": "array",
+      "description": "Optional: DSers/Shopify variant labels or option summaries",
+      "items": {
+        "type": ["string", "object"]
+      }
+    },
+    "bullets": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 5,
+      "items": { "type": "string" }
+    },
+    "description_html": {
+      "type": "string"
+    },
+    "size_chart_html": {
+      "type": "string"
+    },
+    "icon_with_text": {
+      "type": "array",
+      "description": "Optional: trust/product highlights (sold count, 30-day free return, tracked shipping, washable)",
+      "items": {
+        "type": "object",
+        "required": ["icon", "text"],
+        "properties": {
+          "icon": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "collapsible_rows": {
+      "type": "array",
+      "description": "Optional: product accordions (features, size & fit, how to use / care)",
+      "items": {
+        "type": "object",
+        "required": ["heading", "content"],
+        "properties": {
+          "heading": { "type": "string" },
+          "content": { "type": "string" }
+        }
+      }
+    },
+    "inventory_urgency": {
+      "type": "object",
+      "description": "Optional: show 'Only N left at this price' ONLY when real inventory < 20; never fake scarcity",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "max_inventory_threshold": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 20
+        },
+        "message_template": {
+          "type": "string",
+          "default": "Only {{ count }} left at this price"
+        }
+      }
+    },
+    "media_spec": {
+      "type": "object",
+      "description": "Optional: 1:1 1000x1000 (min 500x500) image/video spec with corner brand watermark",
+      "properties": {
+        "aspect_ratio": {
+          "type": "string",
+          "default": "1:1"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 500,
+          "default": 1000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 500,
+          "default": 1000
+        },
+        "watermark": {
+          "type": "object",
+          "properties": {
+            "brand": { "type": "string" },
+            "position": {
+              "type": "string",
+              "enum": ["top-left", "top-right", "bottom-left", "bottom-right"]
+            },
+            "covers_product": {
+              "type": "boolean",
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "required": ["title", "description"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 160 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "faq": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["q", "a"],
+        "properties": {
+          "q": { "type": "string" },
+          "a": { "type": "string" }
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "hero": { "type": "string" },
+        "benefit_grid": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "social_proof": { "type": "string" },
+        "guarantee": { "type": "string" }
+      }
+    }
   }
 }
